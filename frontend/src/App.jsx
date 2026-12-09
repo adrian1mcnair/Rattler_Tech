@@ -116,22 +116,7 @@ function App() {
   const isStaff = ['technician', 'admin'].includes(currentUser?.role)
 
   useEffect(() => {
-    if (DEMO_MODE) {
-      if (!currentUser) {
-        setTickets(INITIAL_TICKETS)
-        setCategories(CATEGORIES)
-        setTechnicians(TECHNICIANS)
-      }
-      setLoading(false)
-      return undefined
-    }
-
-    if (!currentUser) {
-      setTickets([])
-      setCategories([])
-      setTechnicians([])
-      setDashboardStats(null)
-      setLoading(false)
+    if (DEMO_MODE || !currentUser) {
       return undefined
     }
 
@@ -168,15 +153,6 @@ function App() {
     }
   }, [currentUser, isStaff, refreshKey])
 
-  useEffect(() => {
-    if (categories.length) {
-      setForm((previousForm) => ({
-        ...previousForm,
-        category_id: previousForm.category_id || String(categories[0].category_id)
-      }))
-    }
-  }, [categories])
-
   function signInDemo(role) {
     setCurrentUser(DEMO_USERS[role])
     setPage('dashboard')
@@ -204,15 +180,19 @@ function App() {
     setPage('dashboard')
     setForm({ ...EMPTY_FORM })
     setError('')
+    setTickets(DEMO_MODE ? INITIAL_TICKETS : [])
+    setCategories(DEMO_MODE ? CATEGORIES : [])
+    setTechnicians(DEMO_MODE ? TECHNICIANS : [])
+    setDashboardStats(null)
+    setLoading(false)
   }
 
   async function submitTicket(event) {
     event.preventDefault()
     setSaving(true)
     setError('')
-    const category = categories.find(
-      (item) => item.category_id === Number(form.category_id)
-    )
+    const categoryId = form.category_id || String(categories[0]?.category_id ?? '')
+    const category = categories.find((item) => item.category_id === Number(categoryId))
     if (!category || !currentUser) {
       setSaving(false)
       return
@@ -543,7 +523,7 @@ function App() {
                   <select
                     id="category"
                     required
-                    value={form.category_id}
+                    value={form.category_id || String(categories[0]?.category_id ?? '')}
                     onChange={(event) => setForm({
                       ...form,
                       category_id: event.target.value
