@@ -1,16 +1,15 @@
-# React + Vite
+# RattlerTech Synthetic Demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+This static React demo uses only fictional users, tickets, categories, and assignments. It makes no API or database requests. Creating tickets and changing staff fields only update in-memory browser state; refreshing resets the demo.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+In `frontend`, run `npm install` and `npm run dev`, then open the local URL printed by Vite. Run `npm run lint` and `npm run build` to validate the app.
 
-## React Compiler
+Use the sign-in buttons to explore as a fictional student or technician. No credentials are needed.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## GitHub Pages
 
-## Expanding the Oxlint configuration
+The workflow in `.github/workflows/pages.yml` lints and builds the static site when `main` or the integration branch is updated. It deploys to GitHub Pages when Pages has been enabled for the repository. The build sets the repository subpath for the asset URLs.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+For the first deployment, a repository administrator must enable GitHub Pages with **Build and deployment → Source: GitHub Actions**. The current repository account has write but not admin permission, and Pages is not enabled. The site contains no production secrets and does not connect to the backend or database. The separate backend API remains available for local/Postman development; do not connect it to this public demo without implementing server-side authentication and authorization.

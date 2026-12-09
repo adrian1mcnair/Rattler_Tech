@@ -150,7 +150,6 @@ Errors come back as JSON in the form `{ "error": "message" }` with a matching st
 ## Testing / demo
 Import `RattlerTech.postman_collection.json` into Postman (or the Thunder Client VS Code extension). All requests use the `baseUrl` variable (`http://localhost:5001/api`). Run `npm run db:init` before a demo to reset the sample data.
 
-## Milestone 4 notes (connecting the frontend)
-- CORS is already enabled, so the React app can call `http://localhost:5001/api/...` directly.
-- The frontend should use the field names shown above (snake_case).
-- `/auth/login` only checks the password right now. Session tokens (JWT) and role-based route protection can be added when the frontend is connected.
+## React frontend integration
+- The public React demo described in [`../frontend/README.md`](../frontend/README.md) is static and uses synthetic data only; it does not call this API.
+- The API remains available for local/Postman development. It currently has no session tokens or role-based authorization, so do not expose it publicly until server-side authorization is added.

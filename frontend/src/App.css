@@ -102,6 +102,19 @@ button {
   font-size: 11px;
 }
 
+.sidebar-footer .user-role {
+  text-transform: capitalize;
+}
+
+.sign-out-btn {
+  border: 0;
+  padding: 0;
+  margin: 10px 0 15px;
+  color: #fff;
+  background: transparent;
+  text-decoration: underline;
+}
+
 /* Main content */
 
 .main {
@@ -138,6 +151,35 @@ button {
   border-radius: 20px;
   font-size: 12px;
   font-weight: bold;
+}
+
+.error-banner,
+.error-message {
+  color: #a61b1b;
+  background: #fff0f0;
+  border: 1px solid #ffd1d1;
+  border-radius: 8px;
+  padding: 12px 15px;
+}
+
+.error-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.error-banner button {
+  border: 0;
+  color: #075c38;
+  background: transparent;
+  font-weight: bold;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
 }
 
 /* Welcome banner */
@@ -291,6 +333,11 @@ td {
   color: #087348;
 }
 
+.priority.critical {
+  background: #ffe0cc;
+  color: #9c3d00;
+}
+
 .status.open {
   background: #eaf0ff;
   color: #315fc2;
@@ -304,6 +351,11 @@ td {
 .status.resolved {
   background: #e3f5e9;
   color: #087348;
+}
+
+.status.closed {
+  background: #edf0ef;
+  color: #52665b;
 }
 
 /* Forms */
@@ -349,6 +401,73 @@ form textarea {
 form .primary-btn {
   align-self: flex-start;
   margin-top: 15px;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.login-card {
+  width: min(100%, 440px);
+  padding: 32px;
+  background: #fff;
+  border: 1px solid #e5ebe7;
+  border-radius: 14px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.login-card .brand-icon {
+  margin-bottom: 24px;
+}
+
+.login-card h1 {
+  margin: 5px 0 12px;
+}
+
+.login-card .muted {
+  margin-bottom: 20px;
+}
+
+.login-card .primary-btn {
+  margin-top: 18px;
+}
+
+.demo-entry-btn {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.secondary-btn {
+  background: #e4f3eb;
+  color: #08643c;
+  border: 1px solid #cce5d8;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-weight: bold;
+}
+
+.secondary-btn:hover {
+  background: #d3eadc;
+}
+
+.demo-notice {
+  background: #eaf3ff;
+  color: #31517c;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.demo-disclaimer {
+  font-size: 13px;
+  margin: 8px 0;
+  color: #e3f4eb;
 }
 
 /* Staff controls */
