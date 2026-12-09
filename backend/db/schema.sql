@@ -8,9 +8,10 @@
 --   ticket_comments  - conversation / work notes on a ticket
 -- =====================================================================
 
-DROP DATABASE IF EXISTS rattlertech;
-CREATE DATABASE rattlertech;
-USE rattlertech;
+-- The setup script only rebuilds this isolated synthetic-data database.
+DROP DATABASE IF EXISTS rattlertech_demo;
+CREATE DATABASE rattlertech_demo;
+USE rattlertech_demo;
 
 -- ---------------------------------------------------------------------
 -- USERS

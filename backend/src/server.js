@@ -6,10 +6,18 @@ const { pool, testConnection } = require('./config/db');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
-const PORT = process.env.PORT || 5001;
+const PORT = Number(process.env.PORT) || 5001;
+const ALLOWED_ORIGINS = new Set([
+  'http://localhost:5173',
+  'http://127.0.0.1:5173'
+]);
 
 // Middleware
-app.use(cors());          // lets the React app (different port) call this API in Milestone 4
+app.use(cors({
+  origin(origin, callback) {
+    callback(null, !origin || ALLOWED_ORIGINS.has(origin));
+  },
+}));
 app.use(express.json());  // parses JSON request bodies into req.body
 
 // Health check - confirms the server AND the database are up
@@ -29,14 +37,20 @@ app.use('/api/stats', require('./routes/stats'));
 app.use(notFound);
 app.use(errorHandler);
 
-// Start only after the database connection works
-testConnection()
-  .then(() => {
-    console.log('Connected to MySQL database:', process.env.DB_NAME || 'rattlertech');
-    app.listen(PORT, () => console.log(`RattlerTech API running at http://localhost:${PORT}`));
-  })
-  .catch((err) => {
+async function start() {
+  await testConnection();
+  console.log('Connected to MySQL database:', process.env.DB_NAME || 'rattlertech_demo');
+  return app.listen(PORT, '127.0.0.1', () => {
+    console.log(`RattlerTech API running at http://127.0.0.1:${PORT}`);
+  });
+}
+
+if (require.main === module) {
+  start().catch((err) => {
     console.error('Could not connect to MySQL:', err.message);
     console.error('Check your .env settings and that MySQL is running (then run: npm run db:init).');
-    process.exit(1);
+    process.exitCode = 1;
   });
+}
+
+module.exports = { app, pool, start };

@@ -1,15 +1,26 @@
-# RattlerTech Synthetic Demo
+# RattlerTech Frontend
 
-This static React demo uses only fictional users, tickets, categories, and assignments. It makes no API or database requests. Creating tickets and changing staff fields only update in-memory browser state; refreshing resets the demo.
+The default local app uses the Express API and the isolated `rattlertech_demo` MySQL database. The GitHub Pages build sets `VITE_DEMO_MODE=true` to serve the separate static synthetic demo without contacting any API or database.
 
-## Run locally
+## Run the full-stack app locally
 
-In `frontend`, run `npm install` and `npm run dev`, then open the local URL printed by Vite. Run `npm run lint` and `npm run build` to validate the app.
+1. Install Node.js 22+ and MySQL Server.
+2. In `backend`, run `npm install`, copy `.env.example` to `.env`, and set your local MySQL username/password. Keep `DB_NAME=rattlertech_demo`.
+3. Run `npm run db:init` in `backend`. It drops and recreates only `rattlertech_demo` and refuses to initialize any other database name.
+4. Start the API with `npm run dev` in `backend`; it listens on `127.0.0.1:5001`.
+5. In `frontend`, run `npm install`, copy `.env.example` to `.env.local`, and set `VITE_API_URL=http://localhost:5001/api` if needed. Leave `VITE_DEMO_MODE` unset or `false`.
+6. Run `npm run dev` in `frontend` and open Vite's local URL.
 
-Use the sign-in buttons to explore as a fictional student or technician. No credentials are needed.
+Use the seeded synthetic account `avery.jordan@example.test` / `password123` to submit and view student tickets. For staff controls, sign in as `morgan.chen@example.test` / `password123` (technician) or `sam.rowan@example.test` / `password123` (admin). Every seeded account and record is invented for this isolated demo database.
 
-## GitHub Pages
+## Static demo
 
-The workflow in `.github/workflows/pages.yml` lints and builds the static site when `main` or the integration branch is updated. It deploys to GitHub Pages when Pages has been enabled for the repository. The build sets the repository subpath for the asset URLs.
+Run `$env:VITE_DEMO_MODE='true'; npm run dev` in PowerShell from `frontend` to explore invented in-memory data without API requests. Changes in this mode reset on refresh. The GitHub Pages workflow builds this mode only; it is not the full-stack submission.
 
-For the first deployment, a repository administrator must enable GitHub Pages with **Build and deployment → Source: GitHub Actions**. The current repository account has write but not admin permission, and Pages is not enabled. The site contains no production secrets and does not connect to the backend or database. The separate backend API remains available for local/Postman development; do not connect it to this public demo without implementing server-side authentication and authorization.
+## Checks
+
+Run `npm test`, `npm run lint`, and `npm run build` in `frontend`. In `backend`, run `npm test` after initializing the demo database. The GitHub Actions workflow runs the frontend checks and backend integration test against a disposable MySQL service.
+
+## Safety
+
+The backend pool and setup script are restricted to `rattlertech_demo`; the API listens on loopback and allows browser CORS only from local Vite origins. The API does not implement server-side role authorization and must not be exposed publicly. A hosted full-stack deployment would need a separate demo-only MySQL instance, API hosting, server-side authorization, and an administrator-approved hosting configuration.
