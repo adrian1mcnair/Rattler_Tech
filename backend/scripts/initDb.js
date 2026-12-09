@@ -1,4 +1,4 @@
-// Creates the rattlertech database, its tables, and sample data.
+// Recreates only the isolated rattlertech_demo database and its synthetic data.
 // Usage: npm run db:init
 // (Same result as running db/schema.sql then db/seed.sql in MySQL Workbench.)
 require('dotenv').config({ quiet: true });
@@ -7,6 +7,10 @@ const path = require('path');
 const mysql = require('mysql2/promise');
 
 async function main() {
+  if (process.env.DB_NAME && process.env.DB_NAME !== 'rattlertech_demo') {
+    throw new Error('npm run db:init is restricted to DB_NAME=rattlertech_demo');
+  }
+
   // Connect WITHOUT a database selected, because schema.sql creates it.
   const connection = await mysql.createConnection({
     host: process.env.DB_HOST || 'localhost',
@@ -23,7 +27,7 @@ async function main() {
   }
 
   await connection.end();
-  console.log('Database "rattlertech" is ready.');
+  console.log('Synthetic demo database "rattlertech_demo" is ready.');
 }
 
 main().catch((err) => {

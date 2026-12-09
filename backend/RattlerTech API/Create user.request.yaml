@@ -9,7 +9,7 @@ body:
     {
       "first_name": "Test",
       "last_name": "Student",
-      "email": "test.student@famu.edu",
+      "email": "test.student@example.test",
       "password": "password123",
       "role": "student"
     }

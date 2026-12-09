@@ -1,19 +1,19 @@
 # RattlerTech Backend (Node.js / Express / MySQL)
 
-REST API for RattlerTech, the FAMU IT support ticket system. Students and faculty submit tickets. IT staff assign them, set priorities, update status, and leave comments.
+REST API for the RattlerTech help desk. Students and faculty submit tickets. IT staff assign them, set priorities, update status, and leave comments. The local integration uses only the isolated `rattlertech_demo` synthetic database.
 
 ## Tech stack
 - **Node.js + Express 5**: the web server and routes
 - **MySQL**: the database, accessed with `mysql2` through a connection pool
 - **bcryptjs**: hashes passwords (plain-text passwords are never stored)
-- **cors**: lets the React frontend call the API (needed in Milestone 4)
+- **cors**: allows the local React development server to call the API
 
 ## Project structure
 ```
 rattlertech-backend/
 ├── db/
-│   ├── schema.sql          # creates the database + 5 related tables
-│   └── seed.sql            # sample users, categories, tickets, assignments, comments
+│   ├── schema.sql          # recreates rattlertech_demo + 5 related tables
+│   └── seed.sql            # synthetic users, categories, tickets, assignments, comments
 ├── scripts/initDb.js       # runs schema.sql + seed.sql (npm run db:init)
 ├── src/
 │   ├── server.js           # app entry point
@@ -35,7 +35,7 @@ rattlertech-backend/
 | Table | Purpose | Relationships |
 |---|---|---|
 | `users` | students, faculty, technicians, admins | — |
-| `categories` | Wi-Fi, Software, Account Access, Hardware, Email | — |
+| `categories` | Network, Software, Account Access, Hardware, Other | — |
 | `tickets` | support requests | `created_by` → users, `category_id` → categories |
 | `assignments` | technician assigned to each ticket | `ticket_id` → tickets, `technician_id` / `assigned_by` → users |
 | `ticket_comments` | updates and messages on a ticket | `ticket_id` → tickets, `user_id` → users |
@@ -50,7 +50,7 @@ rattlertech-backend/
 
 ## Setup
 
-1. Install [Node.js](https://nodejs.org) (v18+) and MySQL Server.
+1. Install [Node.js](https://nodejs.org) (v22+) and MySQL Server.
 2. Install dependencies:
    ```bash
    npm install
@@ -60,7 +60,7 @@ rattlertech-backend/
    cp .env.example .env      # Windows: copy .env.example .env
    ```
    Put your MySQL username and password in `.env`.
-4. Create the database and sample data (**this wipes and recreates `rattlertech`**):
+4. Create the isolated synthetic database and sample data (**this wipes and recreates only `rattlertech_demo`**):
    ```bash
    npm run db:init
    ```
@@ -73,12 +73,12 @@ rattlertech-backend/
    ```
    You should see:
    ```
-   Connected to MySQL database: rattlertech
-   RattlerTech API running at http://localhost:5001
+   Connected to MySQL database: rattlertech_demo
+   RattlerTech API running at http://127.0.0.1:5001
    ```
 6. Open `http://localhost:5001/api/health`. It should return `{"status":"ok","database":"connected"}`.
 
-All sample accounts use the password **`password123`**. Example: `tasha.davis@famu.edu` (technician), `denise.carter@famu.edu` (admin), `jordan.williams@famu.edu` (student).
+All synthetic accounts use the password **`password123`**. Example: `morgan.chen@example.test` (technician), `sam.rowan@example.test` (admin), `avery.jordan@example.test` (student). These `.test` addresses and all records are fabricated.
 
 ## API endpoints
 
@@ -134,9 +134,9 @@ Base URL: `http://localhost:5001/api`
   "category_id": 4,
   "category": "Hardware",
   "created_by": 3,
-  "created_by_name": "Marcus Johnson",
+  "created_by_name": "Quinn Palmer",
   "assigned_to": 5,
-  "assigned_to_name": "Kevin Thomas",
+  "assigned_to_name": "Taylor Reed",
   "assigned_at": "2026-11-15 11:37:19",
   "created_at": "2026-11-15 11:37:19",
   "updated_at": "2026-11-15 11:37:19"
@@ -148,9 +148,9 @@ Errors come back as JSON in the form `{ "error": "message" }` with a matching st
 `400` invalid or missing data, `401` bad login, `404` not found, `409` duplicate or still in use, `500` server error.
 
 ## Testing / demo
-Import `RattlerTech.postman_collection.json` into Postman (or the Thunder Client VS Code extension). All requests use the `baseUrl` variable (`http://localhost:5001/api`). Run `npm run db:init` before a demo to reset the sample data.
+Run `npm test` after `npm run db:init` to exercise login, database-backed ticket reads, creation, and updates. Import `RattlerTech.postman_collection.json` into Postman (or Thunder Client); set its `baseUrl` to `http://127.0.0.1:5001/api`.
 
-## Milestone 4 notes (connecting the frontend)
-- CORS is already enabled, so the React app can call `http://localhost:5001/api/...` directly.
-- The frontend should use the field names shown above (snake_case).
-- `/auth/login` only checks the password right now. Session tokens (JWT) and role-based route protection can be added when the frontend is connected.
+## React frontend integration
+- Follow [`../frontend/README.md`](../frontend/README.md) to start the React app against this API. Its default local mode reads categories and tickets from MySQL, submits tickets, and persists staff updates.
+- The separate GitHub Pages build uses static synthetic records and makes no API calls.
+- The API has no server-side role authorization, listens only on loopback, and is for local development only. Do not expose it publicly.

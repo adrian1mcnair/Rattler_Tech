@@ -1,39 +1,36 @@
--- =====================================================================
--- RattlerTech sample data
--- Every seeded user's password is: password123
--- =====================================================================
-USE rattlertech;
+-- Synthetic help-desk records only; every seeded password is password123.
+USE rattlertech_demo;
 
 INSERT INTO users (first_name, last_name, email, password_hash, role) VALUES
-  ('Jordan',  'Williams', 'jordan.williams@famu.edu', '$2b$10$f1Y7uCxByRGknsZGIPAcZeDjme4tnGYCV23GDYU60xAp7tfLdkdKO', 'student'),
-  ('Aaliyah', 'Brown',    'aaliyah.brown@famu.edu',   '$2b$10$f1Y7uCxByRGknsZGIPAcZeDjme4tnGYCV23GDYU60xAp7tfLdkdKO', 'student'),
-  ('Marcus',  'Johnson',  'marcus.johnson@famu.edu',  '$2b$10$f1Y7uCxByRGknsZGIPAcZeDjme4tnGYCV23GDYU60xAp7tfLdkdKO', 'faculty'),
-  ('Tasha',   'Davis',    'tasha.davis@famu.edu',     '$2b$10$f1Y7uCxByRGknsZGIPAcZeDjme4tnGYCV23GDYU60xAp7tfLdkdKO', 'technician'),
-  ('Kevin',   'Thomas',   'kevin.thomas@famu.edu',    '$2b$10$f1Y7uCxByRGknsZGIPAcZeDjme4tnGYCV23GDYU60xAp7tfLdkdKO', 'technician'),
-  ('Denise',  'Carter',   'denise.carter@famu.edu',   '$2b$10$f1Y7uCxByRGknsZGIPAcZeDjme4tnGYCV23GDYU60xAp7tfLdkdKO', 'admin');
+  ('Avery',  'Jordan',  'avery.jordan@example.test',  '$2b$10$f1Y7uCxByRGknsZGIPAcZeDjme4tnGYCV23GDYU60xAp7tfLdkdKO', 'student'),
+  ('Riley',  'Mercer',  'riley.mercer@example.test',  '$2b$10$f1Y7uCxByRGknsZGIPAcZeDjme4tnGYCV23GDYU60xAp7tfLdkdKO', 'student'),
+  ('Quinn',  'Palmer',  'quinn.palmer@example.test',  '$2b$10$f1Y7uCxByRGknsZGIPAcZeDjme4tnGYCV23GDYU60xAp7tfLdkdKO', 'faculty'),
+  ('Morgan', 'Chen',    'morgan.chen@example.test',    '$2b$10$f1Y7uCxByRGknsZGIPAcZeDjme4tnGYCV23GDYU60xAp7tfLdkdKO', 'technician'),
+  ('Taylor', 'Reed',    'taylor.reed@example.test',    '$2b$10$f1Y7uCxByRGknsZGIPAcZeDjme4tnGYCV23GDYU60xAp7tfLdkdKO', 'technician'),
+  ('Sam',    'Rowan',   'sam.rowan@example.test',      '$2b$10$f1Y7uCxByRGknsZGIPAcZeDjme4tnGYCV23GDYU60xAp7tfLdkdKO', 'admin');
 
 INSERT INTO categories (name, description) VALUES
-  ('Wi-Fi',          'Campus wireless and network connectivity'),
-  ('Software',       'Installed applications, licenses and software errors'),
-  ('Account Access', 'Login, password resets, iRattler and Canvas access'),
-  ('Hardware',       'Lab computers, printers, projectors and devices'),
-  ('Email',          'FAMU email and Outlook problems');
+  ('Network',       'Synthetic network and connectivity examples'),
+  ('Software',      'Synthetic application and software examples'),
+  ('Account Access', 'Synthetic account access examples'),
+  ('Hardware',      'Synthetic device and equipment examples'),
+  ('Other',         'Other synthetic demo requests');
 
 INSERT INTO tickets (title, description, priority, status, category_id, created_by) VALUES
-  ('Cannot connect to FAMU Wi-Fi in Coleman Library',
-   'My laptop sees the network but fails to authenticate on the 3rd floor.',
+  ('Wi-Fi disconnects between buildings',
+   'Synthetic example: a demo device disconnects while moving between campus buildings.',
    'High', 'Open', 1, 1),
-  ('MATLAB license error in Benjamin Banneker lab',
-   'MATLAB says the license server is unavailable on lab machine #14.',
+  ('Course software freezes at launch',
+   'Synthetic example: a demo application stops responding during startup.',
    'Medium', 'In Progress', 2, 2),
-  ('Locked out of iRattler account',
-   'Too many failed login attempts and the reset link is not arriving.',
+  ('Account verification link expires',
+   'Synthetic example: a demo account verification link expires before it is opened.',
    'Critical', 'Open', 3, 1),
-  ('Classroom projector not displaying',
-   'Projector in room 210 powers on but shows no input from the podium PC.',
+  ('Projector input stays blank',
+   'Synthetic example: a demo classroom projector does not display its selected input.',
    'High', 'In Progress', 4, 3),
-  ('Outlook not syncing on phone',
-   'FAMU email stopped syncing on my iPhone after a password change.',
+  ('Printer queue duplicates jobs',
+   'Synthetic example: a demo printer queue shows duplicate jobs.',
    'Low', 'Resolved', 5, 2);
 
 INSERT INTO assignments (ticket_id, technician_id, assigned_by) VALUES
@@ -42,8 +39,8 @@ INSERT INTO assignments (ticket_id, technician_id, assigned_by) VALUES
   (5, 4, 6);
 
 INSERT INTO ticket_comments (ticket_id, user_id, message) VALUES
-  (2, 4, 'Restarting the license service on the lab server. Will update shortly.'),
-  (4, 5, 'Replacing the HDMI cable at the podium this afternoon.'),
-  (4, 3, 'Thank you - I have a class there at 2 PM.'),
-  (5, 4, 'Removed and re-added the account on the device. Sync is working now.'),
-  (5, 2, 'Confirmed, it is working. Thanks!');
+  (2, 4, 'Synthetic update: checking the demo application configuration.'),
+  (4, 5, 'Synthetic update: testing the example display connection.'),
+  (4, 3, 'Synthetic reply: thanks for the demo update.'),
+  (5, 4, 'Synthetic update: the example queue has been cleared.'),
+  (5, 2, 'Synthetic reply: the demo printer is working now.');
