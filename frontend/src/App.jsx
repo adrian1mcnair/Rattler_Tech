@@ -33,7 +33,7 @@ const INITIAL_TICKETS = [
   {
     ticket_id: 2101,
     title: 'Wi-Fi disconnects between buildings',
-    description: 'A demo report about a fictional campus network issue.',
+    description: 'Device disconnects while moving between campus buildings.',
     category_id: 1,
     category: 'Network',
     priority: 'High',
@@ -45,7 +45,7 @@ const INITIAL_TICKETS = [
   {
     ticket_id: 2102,
     title: 'Course software freezes on startup',
-    description: 'A demo report about a fictional software issue.',
+    description: 'The course application stops responding during startup.',
     category_id: 2,
     category: 'Software',
     priority: 'Medium',
@@ -57,7 +57,7 @@ const INITIAL_TICKETS = [
   {
     ticket_id: 2103,
     title: 'Lab printer unavailable',
-    description: 'A demo report about a fictional printer issue.',
+    description: 'A printer is unavailable to connected devices.',
     category_id: 4,
     category: 'Hardware',
     priority: 'Low',
@@ -69,7 +69,7 @@ const INITIAL_TICKETS = [
   {
     ticket_id: 2104,
     title: 'Projector input stays blank',
-    description: 'A demo report about a fictional classroom display issue.',
+    description: 'The projector does not display its selected input.',
     category_id: 4,
     category: 'Hardware',
     priority: 'Critical',
@@ -81,7 +81,7 @@ const INITIAL_TICKETS = [
   {
     ticket_id: 2105,
     title: 'Password reset confirmation needed',
-    description: 'A demo report about a fictional account access issue.',
+    description: 'Password reset confirmation does not arrive.',
     category_id: 3,
     category: 'Account Access',
     priority: 'Medium',
@@ -302,14 +302,11 @@ function App() {
           <div className="brand-icon">R</div>
           <p className="eyebrow">Florida A&amp;M University</p>
           <h1>RattlerTech Help Desk</h1>
+          <p className="muted">
+            Report and track technology support requests at FAMU.
+          </p>
           {DEMO_MODE ? (
             <>
-              <p className="muted">
-                Explore with fictional accounts and synthetic records.
-              </p>
-              <div className="demo-notice" role="note">
-                Static demo only. No account, API, or database data is loaded.
-              </div>
               <button
                 className="primary-btn demo-entry-btn"
                 onClick={() => signInDemo('student')}
@@ -325,10 +322,9 @@ function App() {
             </>
           ) : (
             <>
-              <p className="muted">Sign in to the local synthetic-data help desk.</p>
               {error && <p className="error-message" role="alert">{error}</p>}
               <form onSubmit={submitLogin}>
-                <label htmlFor="login-email">Demo account email</label>
+                <label htmlFor="login-email">Email address</label>
                 <input
                   id="login-email"
                   type="email"
@@ -419,9 +415,8 @@ function App() {
           <span>{currentUser.first_name} {currentUser.last_name}</span>
           <span className="user-role">{currentUser.role}</span>
           <button className="sign-out-btn" onClick={signOut}>
-            {DEMO_MODE ? 'Exit demo' : 'Sign out'}
+            Sign out
           </button>
-          <span>{DEMO_MODE ? 'Fictional data · session only' : 'Synthetic database'}</span>
         </div>
       </aside>
 
@@ -436,9 +431,11 @@ function App() {
               {page === 'staff' && 'IT Staff Dashboard'}
             </h1>
           </div>
-          <span className="demo-badge">
-            {DEMO_MODE ? 'Synthetic demo' : loading ? 'Connecting…' : 'Database connected'}
-          </span>
+          {!DEMO_MODE && (
+            <span className="demo-badge">
+              {loading ? 'Connecting…' : 'Database connected'}
+            </span>
+          )}
         </header>
 
         {error && (
@@ -459,11 +456,6 @@ function App() {
                   <p>
                     Your central hub for reporting and tracking
                     technology support requests at FAMU.
-                  </p>
-                  <p className="demo-disclaimer">
-                    {DEMO_MODE
-                      ? 'All records are fictional; demo changes reset when you refresh.'
-                      : 'This local integration uses a dedicated synthetic MySQL dataset.'}
                   </p>
                   <button onClick={() => setPage('submit')}>
                     + Create New Ticket
@@ -499,11 +491,7 @@ function App() {
             {page === 'submit' && (
               <div className="panel form-panel">
                 <h2>Report a Technical Issue</h2>
-                <p className="muted">
-                  {DEMO_MODE
-                    ? 'This fictional ticket will only exist for this browser session.'
-                    : 'Provide details so the IT team can assist you.'}
-                </p>
+                <p className="muted">Provide details so the IT team can assist you.</p>
 
                 <form onSubmit={submitTicket}>
                   <label htmlFor="title">Issue Title</label>
@@ -569,7 +557,7 @@ function App() {
                     className="primary-btn"
                     disabled={saving || categories.length === 0}
                   >
-                    {saving ? 'Submitting…' : DEMO_MODE ? 'Add Demo Ticket' : 'Submit Support Ticket'}
+                    {saving ? 'Submitting…' : 'Submit Support Ticket'}
                   </button>
                 </form>
               </div>

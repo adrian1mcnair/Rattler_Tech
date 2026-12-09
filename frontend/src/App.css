@@ -454,22 +454,6 @@ form .primary-btn {
   background: #d3eadc;
 }
 
-.demo-notice {
-  background: #eaf3ff;
-  color: #31517c;
-  border-radius: 8px;
-  padding: 12px 14px;
-  font-size: 13px;
-  line-height: 1.5;
-  margin-bottom: 16px;
-}
-
-.demo-disclaimer {
-  font-size: 13px;
-  margin: 8px 0;
-  color: #e3f4eb;
-}
-
 /* Staff controls */
 
 td select {
